@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Default code path:
-CODE_PATH="coding/practices/"
+#CODE_PATH="coding/practices/"
+CODE_PATH="coding/practices/4"
 
 
 # Receive custom code path as a parameter:
@@ -23,15 +24,22 @@ else
     FILE_NAME="Main"
 fi
 
-# Compile the Java file
-javac "$CODE_PATH$FILE_NAME.java"
+# Compile the Java file with package support
+javac -d . "$CODE_PATH$FILE_NAME.java"
+COMPILE_STATUS=$?
 
 # If compilation is successful, and user wants to run the program
-if [ $? -eq 0 ]; then
+if [ $COMPILE_STATUS -eq 0 ]; then
     echo "Compilation successful."
     if [ "$3" == "--run" ]; then
-        echo -e "Running the $CODE_PATH$FILE_NAME program... \n\n"
-        java "$CODE_PATH$FILE_NAME"
+        PACKAGE_NAME=$(grep -E '^package ' "$CODE_PATH$FILE_NAME.java" | head -n1 | sed 's/package \(.*\);/\1/')
+        if [ -n "$PACKAGE_NAME" ]; then
+            FQCN="$PACKAGE_NAME.$FILE_NAME"
+        else
+            FQCN="$FILE_NAME"
+        fi
+        echo -e "Running the $FQCN program... \n\n"
+        java -cp . "$FQCN"
     fi
 else
     echo "Compilation failed."

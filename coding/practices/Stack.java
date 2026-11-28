@@ -83,6 +83,17 @@ public class Stack {
         }
     }
 
+    public void show_data() {
+        if (!empty()) {
+            System.out.println("Contenido de la pila:");
+            for (int i = 1; i <= top; i++) {
+                System.out.println(stack[i]);
+            }
+        } else {
+            System.out.println("Stack is empty");
+        }
+    }
+
     /* Para depuración
     public String print() {
         printMessage = "Stack contents: ";

@@ -16,6 +16,18 @@ public class Main {
         cola.add(new Player("Omar", "Marmoush", "Manchester City", "7"));
         cola.add(new Player("Phil", "Foden", "Manchester City", "47"));
 
+        // Función para mostrar datos de pila
+        System.out.println("Datos de la pila:");
+        for (Player player : pila) {
+            System.out.println(player.name + " " + player.last_name + " con el dorsal " + player.number + " del " + player.team);
+        }
+
+        // Función para mostrar datos de cola
+        System.out.println("Datos de la cola:");
+        for (Player player : cola) {
+            System.out.println(player.name + " " + player.last_name + " con el dorsal " + player.number + " del " + player.team);
+        }
+
         while (!pila.isEmpty()) {
             Player cachar = pila.pop();
             System.out.println("Se sacó a: " + cachar.name + " " + cachar.last_name + " con el dorsal " + cachar.number + " del " + cachar.team);

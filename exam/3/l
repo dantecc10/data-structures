@@ -1,0 +1,22 @@
+public class Estudiante {
+    String carnet; // Clave
+    String nombre;
+    String apellido;
+    double indice;
+
+    public Estudiante(String c, String n, String a, double i) {
+        this.carnet = c;
+        this.nombre = n;
+        this.apellido = a;
+        this.indice = i;
+    }
+}
+
+public class Diccionario {
+    private Estudiante[] tabla;
+    private int tamano = 10;
+
+    public Diccionario() {
+        tabla = new Estudiante[tamano]; // Tabla de 0 a 9
+    }
+}
